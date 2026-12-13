@@ -59,7 +59,7 @@ export default function Home() {
               <p>publicly documented cases ingested{summary.placeholder ? ' (placeholder)' : ''}</p></div>
             <div><span className="bignum">{summary.jurisdictionsNamed}</span>
               <p>jurisdictions named in the record</p></div>
-            <div><span className="bignum">{span}</span>
+            <div><span className="bignum bignum-span">{span}</span>
               <p>span of the ingested record, by year</p></div>
             <div><span className="bignum">{summary.withSources}</span>
               <p>cases carrying at least one source link</p></div>
