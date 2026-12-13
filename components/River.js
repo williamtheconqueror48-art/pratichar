@@ -62,6 +62,17 @@ function layout(flows) {
   return { stages, transitions, total: flows.total };
 }
 
+// Short river labels where the taxonomy label would clip the left margin;
+// full label stays in title/aria/table.
+const SHORT = {
+  russiaAggregate: 'Russian intel. (aggregate)',
+  chinaState: 'China / PRC state',
+  iran: 'Iran (IRGC / MOIS)',
+  israelAllied: 'Israel (allied)',
+  otherAllied: 'Other allied',
+  notEstablished: 'NOT ESTABLISHED',
+};
+
 function pct(n, total) {
   return `${(100 * n / total).toFixed(1)}%`;
 }
@@ -156,7 +167,7 @@ export default function River({ cases, selection, onSelect }) {
                 x={si === flows.stages.length - 1 ? n.x + NODE_W + 9 : n.x - 9}
                 y={n.labelY + 4}
                 textAnchor={si === flows.stages.length - 1 ? 'start' : 'end'}>
-                {n.label} <tspan className="river-count">{n.count}</tspan>
+                {SHORT[n.value] || n.label} <tspan className="river-count">{n.count}</tspan>
               </text>
               <title>{`${stage.label}: ${n.label} — ${n.count} cases (${pct(n.count, flows.total)})`}</title>
             </g>

@@ -196,7 +196,7 @@ th button.sort:hover { color: var(--ink); }
 @media (max-width: 640px) { .dist-row { grid-template-columns: 140px 1fr 70px; gap: 10px; font-size: 15px; } }
 .empty-box { border: 1px dashed var(--accent); padding: 30px; max-width: 820px; margin-top: 22px; }
 
-.bignum-span { font-size: clamp(30px, 3vw, 44px); padding-top: 10px; }
+.bignum-span { font-size: clamp(26px, 2.4vw, 36px); padding-top: 14px; letter-spacing: -.01em; }
 
 /* Visualisation layer: river, survival curve, wall */
 .river-scroll { overflow-x: auto; border: 1px solid var(--hairline); background: var(--panel); padding: 10px 6px 2px; }
