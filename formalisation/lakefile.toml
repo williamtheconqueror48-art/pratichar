@@ -1,0 +1,10 @@
+name = "pratichar-formalisation"
+version = "0.1.0"
+defaultTargets = ["Pratichar"]
+
+# No external dependencies. Plain Lean 4 core only: the counting
+# formalised here needs no mathematics library, and avoiding Mathlib
+# keeps the check fast and auditable (as in NOESIS / PARISIMAN).
+
+[[lean_lib]]
+name = "Pratichar"

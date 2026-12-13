@@ -1,0 +1,231 @@
+{
+ "snapshot_date": "2026-12-13",
+ "toolchain": "leanprover/lean4:v4.36.0",
+ "checked": true,
+ "check_method": "lake build (kernel-checked; no sorry/admit/native_decide, no Mathlib). Re-run generate.py --checked after a clean build.",
+ "placeholder": false,
+ "data_sources": [
+  "data/cases-europe-expulsions.json",
+  "data/cases-india-uk-ca-au.json",
+  "data/cases-usa.json"
+ ],
+ "total_cases": 401,
+ "counts": {
+  "jurisdiction": {
+   "india": 36,
+   "pakistan": 0,
+   "china": 0,
+   "usa": 163,
+   "uk": 39,
+   "russia": 1,
+   "other": 162,
+   "notEstablished": 0
+  },
+  "service": {
+   "raw": 0,
+   "ib": 0,
+   "isi": 35,
+   "mss": 23,
+   "chinaState": 75,
+   "cia": 2,
+   "mi6": 0,
+   "fsb": 13,
+   "gru": 23,
+   "svr": 16,
+   "kgb": 32,
+   "russiaAggregate": 116,
+   "iran": 19,
+   "northKorea": 6,
+   "cuba": 5,
+   "israelAllied": 5,
+   "otherAllied": 2,
+   "other": 17,
+   "notEstablished": 12
+  },
+  "cover": {
+   "diplomat": 106,
+   "journalist": 0,
+   "student": 9,
+   "business": 63,
+   "ngo": 0,
+   "academic": 15,
+   "military": 28,
+   "official": 61,
+   "tourist": 0,
+   "diaspora": 16,
+   "none": 0,
+   "other": 98,
+   "notEstablished": 5
+  },
+  "recruitment": {
+   "ideological": 1,
+   "financial": 1,
+   "coercion": 1,
+   "ego": 0,
+   "honeytrap": 1,
+   "kinship": 0,
+   "falseFlag": 0,
+   "volunteer": 1,
+   "other": 76,
+   "notEstablished": 320
+  },
+  "comms": {
+   "deadDrop": 1,
+   "handlerMeeting": 3,
+   "encryptedMessaging": 21,
+   "email": 1,
+   "phone": 1,
+   "radio": 0,
+   "courier": 1,
+   "socialMedia": 7,
+   "other": 46,
+   "notEstablished": 320
+  },
+  "payment": {
+   "cash": 6,
+   "bankTransfer": 2,
+   "hawala": 2,
+   "crypto": 1,
+   "inKind": 0,
+   "none": 0,
+   "other": 2,
+   "notEstablished": 388
+  },
+  "exfiltration": {
+   "documents": 17,
+   "digitalFiles": 0,
+   "physicalMedia": 0,
+   "upload": 0,
+   "verbal": 1,
+   "other": 180,
+   "notEstablished": 203
+  },
+  "detection": {
+   "surveillance": 139,
+   "tipOff": 13,
+   "defector": 27,
+   "intercept": 0,
+   "financialTrail": 2,
+   "stingOperation": 0,
+   "borderSearch": 0,
+   "confession": 0,
+   "foreignTip": 1,
+   "routineAudit": 0,
+   "technical": 35,
+   "other": 29,
+   "notEstablished": 155
+  },
+  "outcome": {
+   "convicted": 197,
+   "acquitted": 10,
+   "expelled": 106,
+   "exchanged": 1,
+   "fled": 0,
+   "died": 0,
+   "pending": 65,
+   "chargesDropped": 7,
+   "pardoned": 0,
+   "other": 15,
+   "notEstablished": 0
+  },
+  "claimStatus": {
+   "confirmed": 197,
+   "reported": 2,
+   "alleged": 185,
+   "contested": 17,
+   "notEstablished": 0
+  }
+ },
+ "theorems": [
+  {
+   "name": "Pratichar.distribution_sum",
+   "statement": "A distribution over a complete duplicate-free value list sums to the total number of cases.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.countWhere_add_countWhere_not",
+   "statement": "A predicate and its negation partition the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.countBy_add_countBy_of_ne",
+   "statement": "Distinct values of one field count disjointly.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.countWhere_append",
+   "statement": "Counts add over concatenation (shards add up).",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.countBy_le_length",
+   "statement": "No single value's count exceeds the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.service_distribution_sum",
+   "statement": "Service distribution sums to the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.jurisdiction_distribution_sum",
+   "statement": "Jurisdiction distribution sums to the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.cover_distribution_sum",
+   "statement": "Cover distribution sums to the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.recruitment_distribution_sum",
+   "statement": "Recruitment distribution sums to the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.comms_distribution_sum",
+   "statement": "Comms distribution sums to the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.payment_distribution_sum",
+   "statement": "Payment-method distribution sums to the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.exfiltration_distribution_sum",
+   "statement": "Exfiltration distribution sums to the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.detection_distribution_sum",
+   "statement": "Detection-trigger distribution sums to the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.outcome_distribution_sum",
+   "statement": "Outcome distribution sums to the total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.claimStatus_distribution_sum",
+   "statement": "Claim-status distribution sums to the total; contested and alleged cases are counted, not dropped.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.confirmed_add_not_confirmed",
+   "statement": "Confirmed + not-confirmed = total.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.ingested_total",
+   "statement": "The ingested list has exactly the recorded length.",
+   "status": "kernel-checked"
+  }
+ ],
+ "limits": [
+  "Detected, publicly documented cases only: survivorship bias is structural. Distributions describe the detected record, never espionage as such.",
+  "NOT ESTABLISHED is a counted value in every dimension.",
+  "Classification follows the public record as ingested; the formalisation checks counting, not the truth of any case."
+ ]
+}

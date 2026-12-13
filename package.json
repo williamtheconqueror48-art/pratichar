@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "description": "PRATICHAR: espionage case law, made checkable. Publicly documented espionage cases classified on one taxonomy, distributions computed from the ingested record, counting formalised in Lean 4 \u2014 detected cases only, survivorship bias stated, not hidden.",
+  "license": "MIT",
+  "name": "pratichar",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "ingest": "node scripts/ingest.mjs",
+    "ingest:lean": "python3 formalisation/scripts/generate.py",
+    "start": "next start"
+  },
+  "version": "0.1.0",
+  "type": "module"
+}
