@@ -221,6 +221,101 @@
    "name": "Pratichar.ingested_total",
    "statement": "The ingested list has exactly the recorded length.",
    "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.flowCount_row_sum",
+   "statement": "Sankey ribbons out of any source value sum to that value's stage count (instantiated for service, cover and detection sources).",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.flowCount_column_sum",
+   "statement": "Sankey ribbons into any target value sum to that value's stage count (instantiated for cover, detection and outcome targets).",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.flowCount_total",
+   "statement": "All ribbons of a transition sum to the number of cases: a transition neither creates nor loses cases.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.service_cover_flow_total",
+   "statement": "Service to cover ribbons sum to 401.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.cover_detection_flow_total",
+   "statement": "Cover to detection ribbons sum to 401.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.detection_outcome_flow_total",
+   "statement": "Detection to outcome ribbons sum to 401.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.service_cover_ribbons_verified",
+   "statement": "Every nonzero service to cover ribbon count (81 ribbons) computed from the Lean encoding equals the count from the app JSON class fields.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.cover_detection_ribbons_verified",
+   "statement": "Every nonzero cover to detection ribbon count (43 ribbons) computed from the Lean encoding equals the count from the app JSON class fields.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.detection_outcome_ribbons_verified",
+   "statement": "Every nonzero detection to outcome ribbon count (32 ribbons) computed from the Lean encoding equals the count from the app JSON class fields.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.ingested_service_stage_total",
+   "statement": "Service stage distribution sums to 401.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.ingested_cover_stage_total",
+   "statement": "Cover stage distribution sums to 401.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.ingested_detection_stage_total",
+   "statement": "Detection stage distribution sums to 401.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.ingested_outcome_stage_total",
+   "statement": "Outcome stage distribution sums to 401.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.span_count",
+   "statement": "125 cases record both offence-start and arrest years; the rest are excluded, never imputed.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.span_sum",
+   "statement": "Offence-to-arrest spans sum to 834 years over 125 cases (mean 6.672 years, 6.7 rounded).",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.span_median",
+   "statement": "Median offence-to-arrest span is 4 years (middle element of the proved-sorted span list).",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.span_le_max",
+   "statement": "No offence-to-arrest span exceeds 50 years, and 50 is attained (span_max_mem).",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.span_pending_count",
+   "statement": "19 of the 125 span cases are pending: disposition censored, span observed.",
+   "status": "kernel-checked"
+  },
+  {
+   "name": "Pratichar.ingested_pending_total",
+   "statement": "65 pending cases in the whole corpus.",
+   "status": "kernel-checked"
   }
  ],
  "limits": [

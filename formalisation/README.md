@@ -16,6 +16,28 @@ Lean 4.36, plain core, no Mathlib, no `sorry` / `admit` / `native_decide`.
 - `Pratichar/Data.lean` — **generated** by `scripts/generate.py` from
   `../data/cases-*.json`. Do not edit by hand. Empty and clearly marked
   PLACEHOLDER until case data lands.
+- `Pratichar/Flows.lean` — Sankey flow counts and offence-to-arrest
+  spans. Generic theorems: ribbons out of any source value sum to its
+  stage count (`flowCount_row_sum`), ribbons into any target value sum
+  to its stage count (`flowCount_column_sum`), all ribbons of a
+  transition sum to the corpus total (`flowCount_total`); instantiated
+  for service → cover, cover → detection, detection → outcome, with
+  each stage distribution summing to 401. The concrete nonzero ribbon
+  lists (81 + 43 + 32 ribbons) are kernel-checked by `decide` against
+  expected lists generated from `../public/data/cases.json` class
+  fields, so the Lean and app-JSON encodings check each other ribbon
+  by ribbon. `CaseRecord` has no offence/arrest years, so the span
+  inputs are a generated list in the marked GENERATED section: one
+  entry per case with both `dates.offenceStart` and `dates.arrest`
+  years recorded (125 of 401; span = arrest year − offence-start
+  year, outcome class carried along), missing years excluded, never
+  imputed. Theorems pin n = 125, sum = 834 (mean 6.672, i.e. 6.7
+  rounded), median 4 (middle element of a proved-sorted,
+  proved-permutation list), max 50, and 19 pending among the 125
+  (disposition-censored; the span itself is observed) of 65 pending
+  corpus-wide. Regenerate that section with
+  `scripts/generate_flows.py`; do not edit it by hand. The Flows
+  module takes ~40 s to build, mostly the ribbon `decide`s.
 - `status.json` — generated counts + theorem inventory, baked into the
   site by `../scripts/ingest.mjs`.
 
@@ -23,6 +45,7 @@ Lean 4.36, plain core, no Mathlib, no `sorry` / `admit` / `native_decide`.
 
 ```sh
 python3 formalisation/scripts/generate.py   # data/cases-*.json -> Data.lean + status.json
+python3 formalisation/scripts/generate_flows.py  # public/data/cases.json -> Flows.lean GENERATED section
 cd formalisation && lake build              # kernel-checks everything
 python3 formalisation/scripts/generate.py --checked   # record the clean build
 ```

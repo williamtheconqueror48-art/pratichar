@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { DIMENSIONS, NOT_ESTABLISHED, classLabel } from '../lib/taxonomy';
+import { selectionLabel, selectionPredicate } from '../lib/flows';
 
 // Filters required by the brief, plus claim status. Jurisdiction and
 // service filter on the recorded label (Austria, SVR…), the rest on the
@@ -32,7 +33,7 @@ function Fact({ label, children }) {
   return (<><dt>{label}</dt><dd>{children}</dd></>);
 }
 
-function CaseModal({ c, onClose }) {
+export function CaseModal({ c, onClose }) {
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true"
       aria-label={c.title} onClick={onClose}>
@@ -91,7 +92,7 @@ function CaseModal({ c, onClose }) {
   );
 }
 
-export default function CaseLibrary({ cases, placeholder }) {
+export default function CaseLibrary({ cases, placeholder, selection, onClearSelection }) {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState({});
   const [open, setOpen] = useState(null);
@@ -99,7 +100,10 @@ export default function CaseLibrary({ cases, placeholder }) {
   const options = useMemo(() => Object.fromEntries(
     FILTERS.map((f) => [f.key, optionsFor(cases, f)])), [cases]);
 
+  const riverPredicate = useMemo(
+    () => selectionPredicate(selection), [selection]);
   const filtered = useMemo(() => cases.filter((c) => {
+    if (riverPredicate && !riverPredicate(c)) return false;
     for (const f of FILTERS) {
       const want = selected[f.key];
       if (!want) continue;
@@ -115,7 +119,7 @@ export default function CaseLibrary({ cases, placeholder }) {
       }
     }
     return true;
-  }), [cases, query, selected]);
+  }), [cases, query, selected, riverPredicate]);
 
   if (placeholder || !cases.length) {
     return (
@@ -157,6 +161,10 @@ export default function CaseLibrary({ cases, placeholder }) {
       </div>
       <p className="result-count">
         {filtered.length} of {cases.length} cases
+        {selection && (
+          <> · river filter: <strong>{selectionLabel(selection)}</strong>{' '}
+            <button className="badge" style={{ cursor: 'pointer' }}
+              onClick={onClearSelection}>clear river filter</button></>)}
         {(query || Object.values(selected).some(Boolean)) && (
           <> · <button className="badge" style={{ cursor: 'pointer' }}
             onClick={() => { setQuery(''); setSelected({}); }}>

@@ -39,6 +39,8 @@ export default function RootLayout({ children }) {
           <div className="wrap">
             <a className="wordmark" href="/">PRATICHAR<span className="dev">प्रतिचर</span></a>
             <nav>
+              <a href="/#river">River</a>
+              <a href="/#wall">Wall</a>
               <a href="/#library">Cases</a>
               <a href="/#patterns">Patterns</a>
               <a href="/#bias">Bias</a>

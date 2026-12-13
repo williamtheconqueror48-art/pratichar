@@ -658,6 +658,60 @@ def main():
                  "Confirmed + not-confirmed = total."),
                 ("Pratichar.ingested_total",
                  "The ingested list has exactly the recorded length."),
+                ("Pratichar.flowCount_row_sum",
+                 "Sankey ribbons out of any source value sum to that "
+                 "value's stage count (instantiated for service, cover "
+                 "and detection sources)."),
+                ("Pratichar.flowCount_column_sum",
+                 "Sankey ribbons into any target value sum to that "
+                 "value's stage count (instantiated for cover, "
+                 "detection and outcome targets)."),
+                ("Pratichar.flowCount_total",
+                 "All ribbons of a transition sum to the number of "
+                 "cases: a transition neither creates nor loses cases."),
+                ("Pratichar.service_cover_flow_total",
+                 "Service to cover ribbons sum to 401."),
+                ("Pratichar.cover_detection_flow_total",
+                 "Cover to detection ribbons sum to 401."),
+                ("Pratichar.detection_outcome_flow_total",
+                 "Detection to outcome ribbons sum to 401."),
+                ("Pratichar.service_cover_ribbons_verified",
+                 "Every nonzero service to cover ribbon count (81 "
+                 "ribbons) computed from the Lean encoding equals the "
+                 "count from the app JSON class fields."),
+                ("Pratichar.cover_detection_ribbons_verified",
+                 "Every nonzero cover to detection ribbon count (43 "
+                 "ribbons) computed from the Lean encoding equals the "
+                 "count from the app JSON class fields."),
+                ("Pratichar.detection_outcome_ribbons_verified",
+                 "Every nonzero detection to outcome ribbon count (32 "
+                 "ribbons) computed from the Lean encoding equals the "
+                 "count from the app JSON class fields."),
+                ("Pratichar.ingested_service_stage_total",
+                 "Service stage distribution sums to 401."),
+                ("Pratichar.ingested_cover_stage_total",
+                 "Cover stage distribution sums to 401."),
+                ("Pratichar.ingested_detection_stage_total",
+                 "Detection stage distribution sums to 401."),
+                ("Pratichar.ingested_outcome_stage_total",
+                 "Outcome stage distribution sums to 401."),
+                ("Pratichar.span_count",
+                 "125 cases record both offence-start and arrest "
+                 "years; the rest are excluded, never imputed."),
+                ("Pratichar.span_sum",
+                 "Offence-to-arrest spans sum to 834 years over 125 "
+                 "cases (mean 6.672 years, 6.7 rounded)."),
+                ("Pratichar.span_median",
+                 "Median offence-to-arrest span is 4 years (middle "
+                 "element of the proved-sorted span list)."),
+                ("Pratichar.span_le_max",
+                 "No offence-to-arrest span exceeds 50 years, and 50 "
+                 "is attained (span_max_mem)."),
+                ("Pratichar.span_pending_count",
+                 "19 of the 125 span cases are pending: disposition "
+                 "censored, span observed."),
+                ("Pratichar.ingested_pending_total",
+                 "65 pending cases in the whole corpus."),
             ]
         ],
         "limits": [

@@ -107,6 +107,30 @@ Implemented identically in `formalisation/scripts/generate.py` and
   exfiltration NOT ESTABLISHED counts are not inflated away; only
   obvious exact aliases were added there.
 
+## Visualisation
+
+- **The river** (`#river`): Sankey flow service → cover → detection
+  trigger → outcome over all ingested cases. Ribbon widths are counted
+  cases; NOT ESTABLISHED is a hatched stream at every stage; acquitted /
+  charges-dropped ribbons are green. Hover reads count and share;
+  clicking a node or ribbon filters the case library. Nodes are
+  keyboard-focusable; a full flow table under the river is the text
+  alternative; on narrow screens the river scrolls horizontally with
+  legible labels. Custom SVG (`components/River.js`, `lib/flows.js`),
+  no chart library.
+- **Survival curve** (`#survival`): offence-start year to arrest year
+  where both are recorded (n=125, median 4 years, mean 6.7, max 50 on
+  the 2026-12-13 snapshot), empirical step chart, pending cases marked
+  censored, survivorship caveat on the chart.
+- **The wall** (`#wall`): one tile per case coloured by outcome,
+  filterable by service / jurisdiction / outcome / decade; every tile
+  opens its case record.
+
+Every ribbon count, stage total and survival input is kernel-checked
+in Lean (`formalisation/Pratichar/Flows.lean`) against the corpus
+encoding; JS counts are cross-checked against Lean with zero
+mismatches.
+
 ## Formalisation
 
 `formalisation/` — Lean 4.36, plain core, no Mathlib, no

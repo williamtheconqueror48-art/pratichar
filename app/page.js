@@ -1,4 +1,4 @@
-import CaseLibrary from '../components/CaseLibrary';
+import Explorer from '../components/Explorer';
 import PatternExplorer from '../components/PatternExplorer';
 import baked from '../data/baked-cases.json';
 import summary from '../data/summary.json';
@@ -137,22 +137,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block" id="library">
-        <div className="wrap wide">
-          <span className="label">The case library</span>
-          <h2>Every case, its classification, its sources.</h2>
-          <p>
-            Search and filter by jurisdiction, service, decade, cover,
-            detection and outcome. Jurisdiction and service filter on the
-            label as recorded — Austria stays Austria, an aggregate
-            &ldquo;Russian intelligence services&rdquo; stays aggregate — while
-            the taxonomy class rides alongside. Open a case for the full
-            record: every dimension, the fields not established, and the
-            source links (with hashes where the shard carries them).
-          </p>
-          <CaseLibrary cases={cases} placeholder={summary.placeholder} />
-        </div>
-      </section>
+      <Explorer cases={cases} placeholder={summary.placeholder} />
 
       <section className="block" id="patterns">
         <div className="wrap">
